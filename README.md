@@ -15,7 +15,6 @@ Se utilizó la creación dinámica de tarjetas con la manipulación del DOM, man
 
 ## 4. Demostración de funcionalidades
 
-![Demostración del Proyecto Sprint 12]
 <img width="388" height="240" alt="proyecto-sprint-12" src="https://github.com/user-attachments/assets/0795d52b-1e5e-4c6e-9333-3161fa5b9af8" />
 
 https://eriverar1986.github.io/web_project_around_es/
