@@ -33,6 +33,7 @@ export default class FormValidator {
   }
 
   enableValidation() {
+    this._toggleButtonState();
     this._inputs.forEach((input) => {
       input.addEventListener("input", () => {
         if (!input.validity.valid) {
@@ -56,5 +57,9 @@ export default class FormValidator {
       });
       this._toggleButtonState();
     });
+  }
+
+  toggleButtonState() {
+    this._toggleButtonState();
   }
 }

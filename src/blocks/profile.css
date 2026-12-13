@@ -43,13 +43,12 @@
   border-radius: 50%;
   object-fit: cover;
   background-position: center;
-  margin-right: 29px;
 }
 
 .profile__add-button {
   width: 150px;
   height: 50px;
-  background: transparent url("../images/add-icon.svg") center no-repeat;
+  background: transparent url("../../images/add-icon.svg") center no-repeat;
   background-size: 22px;
   border-radius: 2px;
   border: 2px solid #fff;
@@ -64,7 +63,7 @@
 .profile__edit-button {
   width: 24px;
   height: 24px;
-  background: transparent url("../images/edit-icon.svg") center no-repeat;
+  background: transparent url("../../images/edit-icon.svg") center no-repeat;
   background-size: 10px 10px;
   border: 1px solid #fff;
   grid-area: button;
@@ -78,9 +77,38 @@
   opacity: 0.6;
 }
 
+.profile__avatar-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 30px;
+  flex-shrink: 0;
+}
+
+.profile__avatar-edit-button {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  background-image: url("../../images/edit-icon.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 26px;
+  border: none;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.profile__avatar-container:hover .profile__avatar-edit-button {
+  opacity: 1;
+}
+
 @media screen and (max-width: 959px) {
   .profile__info {
-    grid-template-columns: auto;
+    grid-template-columns: auto auto;
+    align-items: baseline;
   }
 
   .profile__title {
@@ -102,9 +130,10 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
     margin: 29px 0 33px 0;
     max-width: 320px;
-    gap: 14px;
+    gap: 10px;
   }
 
   .profile__title {
@@ -120,7 +149,7 @@
     max-width: 282px;
   }
 
-  .profile__image {
+  .profile__avatar-container {
     margin-right: 0;
   }
 
