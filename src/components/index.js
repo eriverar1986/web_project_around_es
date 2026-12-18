@@ -10,7 +10,7 @@ import Api from "../components/Api.js";
 const api = new Api({
   baseUrl: "https://around-api.es.tripleten-services.com/v1",
   headers: {
-    authorization: "e8262624-b660-4018-9d4f-84507c35f8df",
+    authorization: "ed740fce-cb19-4c57-b4ef-c10aec34c7fc",
     "Content-Type": "application/json",
   },
 });
@@ -24,7 +24,7 @@ const descriptionInput = modalPopup.querySelector(
   ".popup__input.popup__input_type_description",
 );
 
-const CurrentUserInfo = new UserInfo({
+const currentUserInfo = new UserInfo({
   nameUser: document.querySelector(".profile__title"),
   jobUser: document.querySelector(".profile__description"),
   avatarUser: document.querySelector(".profile__image"),
@@ -39,10 +39,10 @@ const validationConfig = {
   formSelector: ".popup__form",
 };
 
-const formList = document.querySelectorAll(validationConfig.formSelector);
+const formsList = document.querySelectorAll(validationConfig.formSelector);
 const formValidators = [];
 
-formList.forEach((formElement) => {
+formsList.forEach((formElement) => {
   const validator = new FormValidator(validationConfig, formElement);
   formValidators.push(validator);
   validator.enableValidation();
@@ -59,7 +59,7 @@ const editProfilePopup = new PopupWithForms(
         about: inputValues.description,
       })
       .then((userData) => {
-        CurrentUserInfo.setUserInfo({
+        currentUserInfo.setUserInfo({
           nameUser: userData.name,
           jobUser: userData.about,
         });
@@ -81,7 +81,7 @@ const formProfileValidator = formValidators.find(
 );
 
 editProfileBtn.addEventListener("click", () => {
-  const data = CurrentUserInfo.getUserInfo();
+  const data = currentUserInfo.getUserInfo();
   nameInput.value = data.nameUser;
   descriptionInput.value = data.jobUser;
   formProfileValidator.toggleButtonState();
@@ -102,6 +102,9 @@ function renderCard(
   name,
   link,
   id,
+  ownerId,
+  currentUserId,
+  isLiked,
   templateSelector,
   handleCardClick,
   handleDeleteClick,
@@ -110,12 +113,15 @@ function renderCard(
     name,
     link,
     id,
+    ownerId,
+    currentUserId,
+    isLiked,
     templateSelector,
     handleCardClick,
     handleDeleteClick,
-    (isLiked) => {
+    (currentIsLiked) => {
       api
-        .changeLikeCardStatus(id, isLiked)
+        .changeLikeCardStatus(id, currentIsLiked)
         .then((updatedCard) => {
           card.toggleLike();
         })
@@ -152,10 +158,15 @@ const cardSection = new Section(
   {
     items: [],
     renderer: (cardData) => {
+      const ownerId = cardData.owner._id || cardData.owner;
+
       const cardElement = renderCard(
         cardData.name,
         cardData.link,
         cardData._id,
+        ownerId,
+        currentUserId,
+        Boolean(cardData.isLiked),
         "#cards-template",
         handleCardClick,
         handleDeleteClick,
@@ -166,19 +177,28 @@ const cardSection = new Section(
   ".cards__list",
 );
 
+let currentUserId;
+
 Promise.all([api.getUserInfo(), api.getInitialCards()])
   .then(([userData, cards]) => {
-    CurrentUserInfo.setUserInfo({
+    currentUserId = userData._id;
+
+    currentUserInfo.setUserInfo({
       nameUser: userData.name,
       jobUser: userData.about,
       avatarUser: userData.avatar,
     });
-    console.log(cards.length);
+
     cards.forEach((cardData) => {
+      const ownerId = cardData.owner._id || cardData.owner;
+
       const cardElement = renderCard(
         cardData.name,
         cardData.link,
         cardData._id,
+        ownerId,
+        currentUserId,
+        Boolean(cardData.isLiked),
         "#cards-template",
         handleCardClick,
         handleDeleteClick,
@@ -210,10 +230,15 @@ function handleCardFormSubmit(inputValues) {
       link: placeLink,
     })
     .then((newCardData) => {
+      const ownerId = newCardData.owner._id || newCardData.owner;
+
       const cardElement = renderCard(
         newCardData.name,
         newCardData.link,
         newCardData._id,
+        ownerId,
+        currentUserId,
+        Boolean(newCardData.isLiked),
         "#cards-template",
         handleCardClick,
         handleDeleteClick,
@@ -256,7 +281,7 @@ const editAvatarPopup = new PopupWithForms(
     api
       .setUserAvatar({ avatar: inputValues.link })
       .then((userData) => {
-        CurrentUserInfo.setUserInfo({
+        currentUserInfo.setUserInfo({
           nameUser: userData.name,
           jobUser: userData.about,
           avatarUser: userData.avatar,

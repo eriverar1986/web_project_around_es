@@ -3,6 +3,9 @@ export default class Card {
     name,
     link,
     id,
+    ownerId,
+    currentUserId,
+    isLiked,
     templateSelector,
     handleCardClick,
     handleDeleteClick,
@@ -11,6 +14,9 @@ export default class Card {
     this._name = name;
     this._link = link;
     this._id = id;
+    this._ownerId = ownerId;
+    this._currentUserId = currentUserId;
+    this._isLiked = isLiked;
     this._templateSelector = templateSelector;
     this._handleCardClick = handleCardClick;
     this._handleDeleteClick = handleDeleteClick;
@@ -25,19 +31,17 @@ export default class Card {
     return cardElement;
   }
 
-  _setEventListeners(cardElement) {
-    const cardImage = cardElement.querySelector(".card__image");
-    const cardDeleteButton = cardElement.querySelector(".card__delete-button");
+  _setEventListeners() {
+    const cardImage = this._cardElement.querySelector(".card__image");
 
-    cardDeleteButton.addEventListener("click", () => {
-      this._handleDeleteClick(this);
-    });
+    if (this._deleteButton) {
+      this._deleteButton.addEventListener("click", () => {
+        this._handleDeleteClick(this);
+      });
+    }
 
     this._likeButton.addEventListener("click", () => {
-      const isLiked = this._likeButton.classList.contains(
-        "card__like-button_is-active",
-      );
-      this._handleLikeClick(isLiked);
+      this._handleLikeClick(this._isLiked);
     });
 
     cardImage.addEventListener("click", () => {
@@ -46,6 +50,7 @@ export default class Card {
   }
 
   toggleLike() {
+    this._isLiked = !this._isLiked;
     this._likeButton.classList.toggle("card__like-button_is-active");
   }
 
@@ -57,13 +62,25 @@ export default class Card {
   generateCard() {
     this._cardElement = this._getTemplate();
     this._likeButton = this._cardElement.querySelector(".card__like-button");
+    this._deleteButton = this._cardElement.querySelector(
+      ".card__delete-button",
+    );
+
+    if (this._ownerId !== this._currentUserId) {
+      this._deleteButton.remove();
+      this._deleteButton = null;
+    }
+
+    if (this._isLiked) {
+      this._likeButton.classList.add("card__like-button_is-active");
+    }
 
     const cardImage = this._cardElement.querySelector(".card__image");
     cardImage.src = this._link;
     cardImage.alt = this._name;
     this._cardElement.querySelector(".card__title").textContent = this._name;
 
-    this._setEventListeners(this._cardElement);
+    this._setEventListeners();
     return this._cardElement;
   }
 }

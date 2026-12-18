@@ -24,7 +24,6 @@ export default class FormValidator {
 
   _toggleButtonState() {
     const isInvalid = !this._form.checkValidity();
-    console.log("isInvalid:", isInvalid);
     this._submitButton.disabled = isInvalid;
     this._submitButton.classList.toggle(
       this._config.inactiveButtonClass,
@@ -43,19 +42,6 @@ export default class FormValidator {
         }
         this._toggleButtonState();
       });
-    });
-
-    this._form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      let formValid = true;
-
-      this._inputs.forEach((input) => {
-        if (!input.validity.valid) {
-          this._showInputError(input, input.validationMessage);
-          formValid = false;
-        }
-      });
-      this._toggleButtonState();
     });
   }
 

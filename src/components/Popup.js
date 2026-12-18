@@ -5,14 +5,17 @@ export default class Popup {
     this._submitButtonText = this._submitButton
       ? this._submitButton.textContent
       : "";
+    this._handleEscClose = this._handleEscClose.bind(this);
   }
 
   open() {
     this._popup.classList.add("popup_is-opened");
+    document.addEventListener("keydown", this._handleEscClose);
   }
 
   close() {
     this._popup.classList.remove("popup_is-opened");
+    document.removeEventListener("keydown", this._handleEscClose);
   }
 
   _handleEscClose(event) {
@@ -20,6 +23,7 @@ export default class Popup {
       this.close();
     }
   }
+
   renderLoading(isLoading, loadingText = "Guardando...") {
     if (isLoading) {
       this._submitButton.textContent = loadingText;
@@ -27,10 +31,10 @@ export default class Popup {
       this._submitButton.textContent = this._submitButtonText;
     }
   }
+
   setEventListeners() {
-    console.log("setEventListeners ejecutado", this._popup);
     const closeButton = this._popup.querySelector(".popup__close");
-    console.log(closeButton);
+
     closeButton.addEventListener("click", () => {
       this.close();
     });
@@ -39,10 +43,6 @@ export default class Popup {
       if (event.target === event.currentTarget) {
         this.close();
       }
-    });
-
-    document.addEventListener("keydown", (event) => {
-      this._handleEscClose(event);
     });
   }
 }

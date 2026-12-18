@@ -3,7 +3,7 @@ import Popup from "../components/Popup.js";
 export default class PopupWithForm extends Popup {
   constructor(popupSelector, inputSelector, clickSubmit) {
     super(popupSelector);
-    this._input = this._popup.querySelectorAll(inputSelector);
+    this._inputs = this._popup.querySelectorAll(inputSelector);
     this._clickSubmit = clickSubmit;
     this._form = this._popup.querySelector(".popup__form");
     this._submitButton = this._form.querySelector(".popup__button");
@@ -12,7 +12,7 @@ export default class PopupWithForm extends Popup {
 
   _getInputValues() {
     const inputValues = {};
-    this._input.forEach((input) => {
+    this._inputs.forEach((input) => {
       inputValues[input.name] = input.value;
     });
 
